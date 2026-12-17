@@ -1,16 +1,78 @@
-# React + Vite
+# CivicConnect (CivicFix) — Community Issue Reporting & Resolution Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CivicConnect is a full-stack web application that empowers citizens to report public infrastructure problems with exact map locations and photos, while enabling Admins and municipal Authorities to review, assign, track, and resolve issues transparently.
 
-Currently, two official plugins are available:
+## Live Links
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live :** https://civicconnect-project.vercel.app/
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Frontend:** React, Vite, React Router, Leaflet (`react-leaflet`), Lucide Icons, Tailwind CSS
+- **Backend:** Node.js, Express.js, Mongoose
+- **Database:** MongoDB Atlas
+- **Image Storage:** Cloudinary (with frontend image compression)
+- **Authentication & Security:** JWT (JSON Web Tokens), `bcryptjs`, Helmet, CORS, Express Rate Limit, Express Validator
+- **Deployment:** Vercel (Frontend) + Railway (Backend) + MongoDB Atlas (Database)
+
+---
+
+## Key Features
+
+- **Citizen:** Register/login, pinpoint problems on an interactive map, upload up to 5 compressed images (JPG/JPEG/PNG/WEBP), track complaint status, and delete pending reports.
+- **Admin:** View system-wide statistics and map markers, set complaint priority, assign complaints to specific Authority departments, approve/reject, or delete complaints.
+- **Authority:** View department-assigned complaints on a map, update work progress (`Assigned` → `In Progress` → `Resolved`), upload Before & After photographs, and save investigation notes.
+
+---
+
+## Project Structure
+
+```text
+civicconnect/
+├── src/                  # React + Vite frontend
+├── backend/              # Node.js + Express + Mongoose REST API
+│   ├── API_DOCS.md       # Full API endpoint documentation
+│   └── src/
+│       ├── config/       # MongoDB & Cloudinary configuration
+│       ├── controllers/  # Route handlers
+│       ├── middleware/   # Auth, validation, upload, error handling
+│       ├── models/       # User & Complaint Mongoose schemas
+│       ├── routes/       # Express routes
+│       ├── services/     # Cloudinary upload/cleanup service
+│       └── utils/        # Response helpers & staff seed script
+└── package.json
+```
+
+---
+
+## Local Development Setup
+
+### 1. Backend
+```bash
+cd backend
+npm install
+```
+Create `backend/.env` based on `backend/.env.example`, then seed initial Admin/Authority accounts and start the server:
+```bash
+npm run seed
+npm run dev
+```
+
+### 2. Frontend
+In the root `civicconnect` folder:
+```bash
+npm install
+```
+Create `.env` based on `.env.example` (`VITE_API_URL=http://localhost:5000/api`), then start Vite:
+```bash
+npm run dev
+```
+
+---
+
+## API Documentation
+
+See [backend/API_DOCS.md](./backend/API_DOCS.md) for the complete list of endpoints, request payloads, and role permissions.
